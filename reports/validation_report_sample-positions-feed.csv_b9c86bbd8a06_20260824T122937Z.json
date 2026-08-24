@@ -1,0 +1,592 @@
+{
+  "run_id": "sample-positions-feed.csv:b9c86bbd8a06:20260824T122937Z",
+  "source_file": "/Users/mohamedabouelsaadat/Downloads/meridian/sample_data/sample-positions-feed.csv",
+  "file_sha256": "b9c86bbd8a06f66ecf03576c42fda2cd0e832137aee7f2217a9be0448ee295ea",
+  "ingested_at": "2026-08-24T12:29:37.948540+00:00",
+  "summary": {
+    "total_rows": 25,
+    "accepted": 18,
+    "rejected": 7,
+    "rows_with_warnings": 2,
+    "rows_auto_corrected": 9,
+    "store_actions": {
+      "CREATED": 18,
+      "REJECTED": 7
+    },
+    "distinct_funds_accepted": [
+      "Harborline Secondaries IV",
+      "Meridian Growth VI",
+      "North Haven VII",
+      "Ridgeline Credit II",
+      "Riverview II",
+      "Riverview III"
+    ]
+  },
+  "batch_findings": [
+    {
+      "code": "DUPLICATE_ROW_IN_FILE_CONFLICTING",
+      "severity": "reject",
+      "field": null,
+      "message": "source_row_id 'src-1007': 2 conflicting rows in file (lines [8, 9]); all rejected pending manual resolution."
+    },
+    {
+      "code": "FUND_COUNT_MISMATCH",
+      "severity": "warn",
+      "field": null,
+      "message": "Dana's notes say the first batch covers 5 funds, but this file contains 6 distinct fund names: ['Harborline Secondaries IV', 'Meridian Growth VI', 'North Haven VII', 'Ridgeline Credit II', 'Riverview II', 'Riverview III']. Worth confirming with Meridian before onboarding (possible typo, e.g. a 'North Haven VI' vs 'North Haven VII' mixup)."
+    }
+  ],
+  "rows": [
+    {
+      "line_number": 2,
+      "source_row_id": "src-1001",
+      "accepted": true,
+      "issues": [],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1001",
+        "account_id": "MC-88213",
+        "account_holder": "Halloway Family Trust",
+        "fund_name": "North Haven VII",
+        "share_class": null,
+        "vintage_year": 2019,
+        "commitment": "5000000",
+        "nav": "4123500.25",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "k.brennan@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 3,
+      "source_row_id": "src-1002",
+      "accepted": true,
+      "issues": [],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1002",
+        "account_id": "MC-88213",
+        "account_holder": "Halloway Family Trust",
+        "fund_name": "Riverview III",
+        "share_class": null,
+        "vintage_year": 2021,
+        "commitment": "2500000",
+        "nav": "2210800.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "k.brennan@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 4,
+      "source_row_id": "src-1003",
+      "accepted": true,
+      "issues": [],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1003",
+        "account_id": "MC-90117",
+        "account_holder": "Beaumont Holdings LP",
+        "fund_name": "North Haven VII",
+        "share_class": null,
+        "vintage_year": 2019,
+        "commitment": "10000000",
+        "nav": "8247000.50",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "s.okafor@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 5,
+      "source_row_id": "src-1004",
+      "accepted": true,
+      "issues": [
+        {
+          "code": "NAV_DATE_NORMALIZED",
+          "severity": "auto_corrected",
+          "field": "nav_date",
+          "message": "nav_date normalized from '03/31/2026' to ISO '2026-03-31' (Dana confirmed this is fine on our side)."
+        }
+      ],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1004",
+        "account_id": "MC-90117",
+        "account_holder": "Beaumont Holdings LP",
+        "fund_name": "Ridgeline Credit II",
+        "share_class": null,
+        "vintage_year": 2022,
+        "commitment": "3000000",
+        "nav": "2955100.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "s.okafor@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 6,
+      "source_row_id": "src-1005",
+      "accepted": true,
+      "issues": [
+        {
+          "code": "FUND_NAME_NORMALIZED",
+          "severity": "auto_corrected",
+          "field": "fund_name",
+          "message": "fund_name normalized: split embedded share class \"A\" into the canonical share_class field; source format (appended to fund_name) is still a supported input -- Dana left this as an open question, not an instruction, see email. Original: 'Meridian Growth VI - Class A'."
+        }
+      ],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1005",
+        "account_id": "MC-77042",
+        "account_holder": "Alvarez Revocable Trust",
+        "fund_name": "Meridian Growth VI",
+        "share_class": "A",
+        "vintage_year": 2020,
+        "commitment": "1500000",
+        "nav": "1870900.75",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "k.brennan@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 7,
+      "source_row_id": "src-1006",
+      "accepted": true,
+      "issues": [],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1006",
+        "account_id": "MC-77042",
+        "account_holder": "Alvarez Revocable Trust",
+        "fund_name": "Riverview II",
+        "share_class": null,
+        "vintage_year": 2017,
+        "commitment": "2000000",
+        "nav": "412300.10",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "k.brennan@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 8,
+      "source_row_id": "src-1007",
+      "accepted": false,
+      "issues": [
+        {
+          "code": "FUND_NAME_NORMALIZED",
+          "severity": "auto_corrected",
+          "field": "fund_name",
+          "message": "fund_name normalized: trimmed stray whitespace. Original: 'North Haven VII '."
+        },
+        {
+          "code": "DUPLICATE_ROW_IN_FILE_CONFLICTING",
+          "severity": "reject",
+          "field": "source_row_id",
+          "message": "source_row_id 'src-1007' appears 2 times in this file (lines [8, 9]) with DIFFERING data. We have no per-row timestamp/sequence to determine which is authoritative -- rejecting all occurrences rather than guessing. Needs manual resolution with Meridian."
+        }
+      ],
+      "store_action": "REJECTED"
+    },
+    {
+      "line_number": 9,
+      "source_row_id": "src-1007",
+      "accepted": false,
+      "issues": [
+        {
+          "code": "DUPLICATE_ROW_IN_FILE_CONFLICTING",
+          "severity": "reject",
+          "field": "source_row_id",
+          "message": "source_row_id 'src-1007' appears 2 times in this file (lines [8, 9]) with DIFFERING data. We have no per-row timestamp/sequence to determine which is authoritative -- rejecting all occurrences rather than guessing. Needs manual resolution with Meridian."
+        }
+      ],
+      "store_action": "REJECTED"
+    },
+    {
+      "line_number": 10,
+      "source_row_id": "src-1009",
+      "accepted": true,
+      "issues": [
+        {
+          "code": "CURRENCY_CASE_NORMALIZED",
+          "severity": "auto_corrected",
+          "field": "currency",
+          "message": "currency normalized from 'usd' to 'USD'."
+        }
+      ],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1009",
+        "account_id": "MC-55831",
+        "account_holder": "Osei Family Office",
+        "fund_name": "Ridgeline Credit II",
+        "share_class": null,
+        "vintage_year": 2022,
+        "commitment": "2000000",
+        "nav": "1970100.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "s.okafor@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 11,
+      "source_row_id": "src-1010",
+      "accepted": true,
+      "issues": [
+        {
+          "code": "FUND_NAME_NORMALIZED",
+          "severity": "auto_corrected",
+          "field": "fund_name",
+          "message": "fund_name normalized: split embedded share class \"A\" into the canonical share_class field; source format (appended to fund_name) is still a supported input -- Dana left this as an open question, not an instruction, see email. Original: 'Meridian Growth VI - Class A'."
+        },
+        {
+          "code": "COMMITMENT_BLANK_OR_NON_NUMERIC",
+          "severity": "warn",
+          "field": "commitment",
+          "message": "commitment was 'N/A' (blank/non-numeric). Per Dana's notes this usually means a commitment-free secondary purchase; auto-corrected to 0 and flagged for Meridian to fix at the source."
+        }
+      ],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1010",
+        "account_id": "MC-55831",
+        "account_holder": "Osei Family Office",
+        "fund_name": "Meridian Growth VI",
+        "share_class": "A",
+        "vintage_year": 2020,
+        "commitment": "0",
+        "nav": "1246700.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "s.okafor@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 12,
+      "source_row_id": "src-1011",
+      "accepted": false,
+      "issues": [
+        {
+          "code": "NAV_NEGATIVE",
+          "severity": "reject",
+          "field": "nav",
+          "message": "nav is negative (-42100.00). A position NAV cannot be negative; likely a sign error at the source."
+        }
+      ],
+      "store_action": "REJECTED"
+    },
+    {
+      "line_number": 13,
+      "source_row_id": null,
+      "accepted": false,
+      "issues": [
+        {
+          "code": "MISSING_SOURCE_ROW_ID",
+          "severity": "reject",
+          "field": "source_row_id",
+          "message": "source_row_id is blank. This is the key Meridian's compliance team relies on for the audit trail (per field-mapping doc, requirement #1); we cannot safely ingest, dedupe, or later reconcile a correction against a row with no stable identifier."
+        }
+      ],
+      "store_action": "REJECTED"
+    },
+    {
+      "line_number": 14,
+      "source_row_id": "src-1013",
+      "accepted": true,
+      "issues": [
+        {
+          "code": "NAV_DATE_NORMALIZED",
+          "severity": "auto_corrected",
+          "field": "nav_date",
+          "message": "nav_date normalized from '31-Mar-2026' to ISO '2026-03-31' (Dana confirmed this is fine on our side)."
+        }
+      ],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1013",
+        "account_id": "MC-33502",
+        "account_holder": "Chen & Associates Pension",
+        "fund_name": "North Haven VII",
+        "share_class": null,
+        "vintage_year": 2019,
+        "commitment": "6000000",
+        "nav": "4948200.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "k.brennan@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 15,
+      "source_row_id": "src-1014",
+      "accepted": true,
+      "issues": [],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1014",
+        "account_id": "MC-33502",
+        "account_holder": "Chen & Associates Pension",
+        "fund_name": "Harborline Secondaries IV",
+        "share_class": null,
+        "vintage_year": 2023,
+        "commitment": "5000000",
+        "nav": "5102500.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "k.brennan@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 16,
+      "source_row_id": "src-1015",
+      "accepted": false,
+      "issues": [
+        {
+          "code": "CLOSED_WITH_NONZERO_NAV",
+          "severity": "reject",
+          "field": "nav",
+          "message": "status is Closed but nav is 618450.00, not 0. Per Dana's notes, a Closed position should always have NAV 0; anything else is a bug on Meridian's side and should be flagged, not ingested."
+        }
+      ],
+      "store_action": "REJECTED"
+    },
+    {
+      "line_number": 17,
+      "source_row_id": "src-1016",
+      "accepted": true,
+      "issues": [
+        {
+          "code": "CURRENCY_NON_USD",
+          "severity": "warn",
+          "field": "currency",
+          "message": "currency is EUR, not USD. Dana's notes say positions are 'almost always USD' -- confirming FX/display handling is in scope before we treat this as routine."
+        }
+      ],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1016",
+        "account_id": "MC-22870",
+        "account_holder": "Lindqvist Stiftelse",
+        "fund_name": "Harborline Secondaries IV",
+        "share_class": null,
+        "vintage_year": 2023,
+        "commitment": "2000000",
+        "nav": "2041000.00",
+        "nav_date": "2026-03-31",
+        "currency": "EUR",
+        "status": "Active",
+        "advisor_email": "j.lam@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 18,
+      "source_row_id": "src-1017",
+      "accepted": false,
+      "issues": [
+        {
+          "code": "CLOSED_WITH_NONZERO_NAV",
+          "severity": "reject",
+          "field": "nav",
+          "message": "status is Closed but nav is 396100.00, not 0. Per Dana's notes, a Closed position should always have NAV 0; anything else is a bug on Meridian's side and should be flagged, not ingested."
+        }
+      ],
+      "store_action": "REJECTED"
+    },
+    {
+      "line_number": 19,
+      "source_row_id": "src-1018",
+      "accepted": true,
+      "issues": [
+        {
+          "code": "FUND_NAME_NORMALIZED",
+          "severity": "auto_corrected",
+          "field": "fund_name",
+          "message": "fund_name normalized: split embedded share class \"B\" into the canonical share_class field; source format (appended to fund_name) is still a supported input -- Dana left this as an open question, not an instruction, see email. Original: 'Meridian Growth VI - Class B'."
+        }
+      ],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1018",
+        "account_id": "MC-11556",
+        "account_holder": "Okafor Dynasty Trust",
+        "fund_name": "Meridian Growth VI",
+        "share_class": "B",
+        "vintage_year": 2020,
+        "commitment": "1000000",
+        "nav": "1102300.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "s.okafor@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 20,
+      "source_row_id": "src-1019",
+      "accepted": false,
+      "issues": [
+        {
+          "code": "CURRENCY_MISSING",
+          "severity": "reject",
+          "field": "currency",
+          "message": "currency is blank. Dana's notes say positions are 'almost always USD' -- which is a frequency statement, not an instruction to default blanks to USD, and this same file contains a non-USD row (src-1016, EUR). Defaulting would be a guess with no basis and a real chance of misstating the position's currency; rejecting instead."
+        }
+      ],
+      "store_action": "REJECTED"
+    },
+    {
+      "line_number": 21,
+      "source_row_id": "src-1020",
+      "accepted": true,
+      "issues": [
+        {
+          "code": "NAV_DATE_NORMALIZED",
+          "severity": "auto_corrected",
+          "field": "nav_date",
+          "message": "nav_date normalized from '03/31/2026' to ISO '2026-03-31' (Dana confirmed this is fine on our side)."
+        }
+      ],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1020",
+        "account_id": "MC-09214",
+        "account_holder": "Rasmussen Holdings",
+        "fund_name": "Ridgeline Credit II",
+        "share_class": null,
+        "vintage_year": 2022,
+        "commitment": "1500000",
+        "nav": "1477650.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "k.brennan@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 22,
+      "source_row_id": "src-1021",
+      "accepted": true,
+      "issues": [],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1021",
+        "account_id": "MC-07533",
+        "account_holder": "Fernandez 2020 Trust",
+        "fund_name": "Riverview III",
+        "share_class": null,
+        "vintage_year": 2021,
+        "commitment": "2000000",
+        "nav": "1768600.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "j.lam@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 23,
+      "source_row_id": "src-1022",
+      "accepted": true,
+      "issues": [],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1022",
+        "account_id": "MC-07533",
+        "account_holder": "Fernandez 2020 Trust",
+        "fund_name": "North Haven VII",
+        "share_class": null,
+        "vintage_year": 2019,
+        "commitment": "3000000",
+        "nav": "2474100.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "j.lam@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 24,
+      "source_row_id": "src-1023",
+      "accepted": true,
+      "issues": [
+        {
+          "code": "NAV_DATE_NORMALIZED",
+          "severity": "auto_corrected",
+          "field": "nav_date",
+          "message": "nav_date normalized from '31-Mar-2026' to ISO '2026-03-31' (Dana confirmed this is fine on our side)."
+        }
+      ],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1023",
+        "account_id": "MC-06412",
+        "account_holder": "Baird Family Partnership",
+        "fund_name": "Harborline Secondaries IV",
+        "share_class": null,
+        "vintage_year": 2023,
+        "commitment": "4000000",
+        "nav": "4082000.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "s.okafor@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 25,
+      "source_row_id": "src-1024",
+      "accepted": true,
+      "issues": [],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1024",
+        "account_id": "MC-06412",
+        "account_holder": "Baird Family Partnership",
+        "fund_name": "Riverview II",
+        "share_class": null,
+        "vintage_year": 2017,
+        "commitment": "1500000",
+        "nav": "309225.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "s.okafor@meridiancap.example"
+      }
+    },
+    {
+      "line_number": 26,
+      "source_row_id": "src-1025",
+      "accepted": true,
+      "issues": [],
+      "store_action": "CREATED",
+      "canonical": {
+        "source_row_id": "src-1025",
+        "account_id": "MC-05108",
+        "account_holder": "Vaughn Charitable Trust",
+        "fund_name": "North Haven VII",
+        "share_class": null,
+        "vintage_year": 2019,
+        "commitment": "2500000",
+        "nav": "2061750.00",
+        "nav_date": "2026-03-31",
+        "currency": "USD",
+        "status": "Active",
+        "advisor_email": "k.brennan@meridiancap.example"
+      }
+    }
+  ]
+}

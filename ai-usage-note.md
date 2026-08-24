@@ -1,0 +1,7 @@
+# AI usage note
+
+- Used Claude to scaffold the project and produce the initial implementations of `validate.py`, `normalize.py`, `store.py`, and `ingest.py` from a plan I provided covering the canonical model, severity levels, validation behavior, and idempotency approach.
+- Used AI to generate an initial set of unit tests, then ran and reviewed them against the real implementation to confirm they exercised the intended behavior rather than simply passing superficially.
+- Used Claude to draft the client email from my findings and decisions.
+- **Overrode unsafe assumptions:** an early date-normalization draft treated any slash-formatted date as `MM/DD/YYYY`, which could silently misinterpret genuinely ambiguous values such as `03/04/2026`. I changed this to reject ambiguous dates rather than guess. An early duplicate-handling approach also used “last row wins” for conflicting `source_row_id` values within the same file; I changed this to reject both rows because there is no reliable ordering signal.
+- **The review process caught substantive issues, not just wording:** the client email initially stated there were two `N/A` commitments when the sample contains one; a code comment incorrectly described the share-class split as being “per Dana’s note” even though Dana presented it as an open question; and `commitment` / `nav` were initially stored as `float`. All three were corrected, including a code change to use `Decimal` for monetary values.

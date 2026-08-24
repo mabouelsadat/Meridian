@@ -1,0 +1,58 @@
+MERIDIAN CAPITAL — POSITIONS FEED VALIDATION REPORT
+============================================================
+Run ID:        sample-positions-feed.csv:b9c86bbd8a06:20260824T122937Z
+Source file:   /Users/mohamedabouelsaadat/Downloads/meridian/sample_data/sample-positions-feed.csv
+File SHA256:   b9c86bbd8a06f66ecf03576c42fda2cd0e832137aee7f2217a9be0448ee295ea
+Ingested at:   2026-08-24T12:29:37.948540+00:00
+
+SUMMARY
+------------------------------------------------------------
+Total rows:              25
+Accepted:                18
+Rejected:                7
+Rows with warnings:      2
+Rows auto-corrected:     9
+Store actions:           {'CREATED': 18, 'REJECTED': 7}
+Distinct funds accepted: 6 -> ['Harborline Secondaries IV', 'Meridian Growth VI', 'North Haven VII', 'Ridgeline Credit II', 'Riverview II', 'Riverview III']
+
+BATCH-LEVEL FINDINGS
+------------------------------------------------------------
+[REJECT] DUPLICATE_ROW_IN_FILE_CONFLICTING: source_row_id 'src-1007': 2 conflicting rows in file (lines [8, 9]); all rejected pending manual resolution.
+[WARN] FUND_COUNT_MISMATCH: Dana's notes say the first batch covers 5 funds, but this file contains 6 distinct fund names: ['Harborline Secondaries IV', 'Meridian Growth VI', 'North Haven VII', 'Ridgeline Credit II', 'Riverview II', 'Riverview III']. Worth confirming with Meridian before onboarding (possible typo, e.g. a 'North Haven VI' vs 'North Haven VII' mixup).
+
+ROW-LEVEL FINDINGS
+------------------------------------------------------------
+Line 5 | source_row_id=src-1004 | accepted=True | store_action=CREATED
+    [AUTO_CORRECTED] field=nav_date NAV_DATE_NORMALIZED: nav_date normalized from '03/31/2026' to ISO '2026-03-31' (Dana confirmed this is fine on our side).
+Line 6 | source_row_id=src-1005 | accepted=True | store_action=CREATED
+    [AUTO_CORRECTED] field=fund_name FUND_NAME_NORMALIZED: fund_name normalized: split embedded share class "A" into the canonical share_class field; source format (appended to fund_name) is still a supported input -- Dana left this as an open question, not an instruction, see email. Original: 'Meridian Growth VI - Class A'.
+Line 8 | source_row_id=src-1007 | accepted=False | store_action=REJECTED
+    [AUTO_CORRECTED] field=fund_name FUND_NAME_NORMALIZED: fund_name normalized: trimmed stray whitespace. Original: 'North Haven VII '.
+    [REJECT] field=source_row_id DUPLICATE_ROW_IN_FILE_CONFLICTING: source_row_id 'src-1007' appears 2 times in this file (lines [8, 9]) with DIFFERING data. We have no per-row timestamp/sequence to determine which is authoritative -- rejecting all occurrences rather than guessing. Needs manual resolution with Meridian.
+Line 9 | source_row_id=src-1007 | accepted=False | store_action=REJECTED
+    [REJECT] field=source_row_id DUPLICATE_ROW_IN_FILE_CONFLICTING: source_row_id 'src-1007' appears 2 times in this file (lines [8, 9]) with DIFFERING data. We have no per-row timestamp/sequence to determine which is authoritative -- rejecting all occurrences rather than guessing. Needs manual resolution with Meridian.
+Line 10 | source_row_id=src-1009 | accepted=True | store_action=CREATED
+    [AUTO_CORRECTED] field=currency CURRENCY_CASE_NORMALIZED: currency normalized from 'usd' to 'USD'.
+Line 11 | source_row_id=src-1010 | accepted=True | store_action=CREATED
+    [AUTO_CORRECTED] field=fund_name FUND_NAME_NORMALIZED: fund_name normalized: split embedded share class "A" into the canonical share_class field; source format (appended to fund_name) is still a supported input -- Dana left this as an open question, not an instruction, see email. Original: 'Meridian Growth VI - Class A'.
+    [WARN] field=commitment COMMITMENT_BLANK_OR_NON_NUMERIC: commitment was 'N/A' (blank/non-numeric). Per Dana's notes this usually means a commitment-free secondary purchase; auto-corrected to 0 and flagged for Meridian to fix at the source.
+Line 12 | source_row_id=src-1011 | accepted=False | store_action=REJECTED
+    [REJECT] field=nav NAV_NEGATIVE: nav is negative (-42100.00). A position NAV cannot be negative; likely a sign error at the source.
+Line 13 | source_row_id=(blank) | accepted=False | store_action=REJECTED
+    [REJECT] field=source_row_id MISSING_SOURCE_ROW_ID: source_row_id is blank. This is the key Meridian's compliance team relies on for the audit trail (per field-mapping doc, requirement #1); we cannot safely ingest, dedupe, or later reconcile a correction against a row with no stable identifier.
+Line 14 | source_row_id=src-1013 | accepted=True | store_action=CREATED
+    [AUTO_CORRECTED] field=nav_date NAV_DATE_NORMALIZED: nav_date normalized from '31-Mar-2026' to ISO '2026-03-31' (Dana confirmed this is fine on our side).
+Line 16 | source_row_id=src-1015 | accepted=False | store_action=REJECTED
+    [REJECT] field=nav CLOSED_WITH_NONZERO_NAV: status is Closed but nav is 618450.00, not 0. Per Dana's notes, a Closed position should always have NAV 0; anything else is a bug on Meridian's side and should be flagged, not ingested.
+Line 17 | source_row_id=src-1016 | accepted=True | store_action=CREATED
+    [WARN] field=currency CURRENCY_NON_USD: currency is EUR, not USD. Dana's notes say positions are 'almost always USD' -- confirming FX/display handling is in scope before we treat this as routine.
+Line 18 | source_row_id=src-1017 | accepted=False | store_action=REJECTED
+    [REJECT] field=nav CLOSED_WITH_NONZERO_NAV: status is Closed but nav is 396100.00, not 0. Per Dana's notes, a Closed position should always have NAV 0; anything else is a bug on Meridian's side and should be flagged, not ingested.
+Line 19 | source_row_id=src-1018 | accepted=True | store_action=CREATED
+    [AUTO_CORRECTED] field=fund_name FUND_NAME_NORMALIZED: fund_name normalized: split embedded share class "B" into the canonical share_class field; source format (appended to fund_name) is still a supported input -- Dana left this as an open question, not an instruction, see email. Original: 'Meridian Growth VI - Class B'.
+Line 20 | source_row_id=src-1019 | accepted=False | store_action=REJECTED
+    [REJECT] field=currency CURRENCY_MISSING: currency is blank. Dana's notes say positions are 'almost always USD' -- which is a frequency statement, not an instruction to default blanks to USD, and this same file contains a non-USD row (src-1016, EUR). Defaulting would be a guess with no basis and a real chance of misstating the position's currency; rejecting instead.
+Line 21 | source_row_id=src-1020 | accepted=True | store_action=CREATED
+    [AUTO_CORRECTED] field=nav_date NAV_DATE_NORMALIZED: nav_date normalized from '03/31/2026' to ISO '2026-03-31' (Dana confirmed this is fine on our side).
+Line 24 | source_row_id=src-1023 | accepted=True | store_action=CREATED
+    [AUTO_CORRECTED] field=nav_date NAV_DATE_NORMALIZED: nav_date normalized from '31-Mar-2026' to ISO '2026-03-31' (Dana confirmed this is fine on our side).
